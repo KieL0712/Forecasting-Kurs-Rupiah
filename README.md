@@ -6,7 +6,7 @@ Membandingkan model statistik dan machine learning untuk meramal kurs USD/IDR ha
 
 Pertanyaan utamanya: apakah ada model yang lebih akurat daripada **random walk** (ramalan = kurs hari ini)? Dalam literatur, kurs dikenal sulit mengalahkan random walk (Meese & Rogoff, 1983), sehingga tolok ukur ini menjadi syarat minimum sebelum sebuah model layak dipakai.
 
-**Hasil lengkap:** [reports/LAPORAN.md](reports/LAPORAN.md) (dibuat otomatis oleh `main.py`)
+**Hasil lengkap:** [reports/LAPORAN.md](reports/LAPORAN.md) 
 
 ![RMSE relatif terhadap random walk](reports/figures/02_rmse_relatif.png)
 
