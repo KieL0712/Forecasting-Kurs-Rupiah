@@ -1,10 +1,10 @@
-# Bisakah Kurs Rupiah Diramal? Backtest Model Peramalan USD/IDR
+# Peramalan kurs rupiah terhadap dolar AS
 
 ![tests](https://github.com/KieL0712/Forecasting-Kurs-Rupiah/actions/workflows/tests.yml/badge.svg)
 
-Membandingkan model statistik dan machine learning untuk meramal kurs USD/IDR harian 1, 5, dan 20 hari kerja ke depan, dengan evaluasi rolling-origin yang meniru kondisi nyata: setiap ramalan hanya memakai data yang sudah tersedia pada hari itu.
+Untuk setiap tanggal uji saya membuat tiga ramalan kurs dolar dalam rupiah, masing-masing untuk 1, 5, dan 20 hari kerja ke depan. Empat model mendapat data yang sama. Pembandingnya memakai kurs terakhir untuk ketiga ramalan, mengikuti model *random walk*.
 
-Pertanyaan utamanya: apakah ada model yang lebih akurat daripada **random walk** (ramalan = kurs hari ini)? Dalam literatur, kurs dikenal sulit mengalahkan random walk (Meese & Rogoff, 1983), sehingga tolok ukur ini menjadi syarat minimum sebelum sebuah model layak dipakai.
+Pada 750 tanggal uji, ARIMA menghasilkan RMSE sekitar Rp252 per dolar untuk ramalan 20 hari, dibanding Rp258 jika memakai kurs terakhir. Keunggulan 2,3% itu belum signifikan pada uji Diebold–Mariano (p = 0,215). Gradient boosting justru menghasilkan galat lebih besar pada ketiga jangka waktu.
 
 **Hasil lengkap:** [reports/LAPORAN.md](reports/LAPORAN.md) 
 

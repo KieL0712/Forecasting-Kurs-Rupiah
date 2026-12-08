@@ -8,12 +8,12 @@ Dibuat otomatis oleh `main.py` pada 30 Nov 2026.
 
 ## Ringkasan
 
-- **h = 1:** model terbaik ARIMA, RMSE 0.3% lebih kecil daripada random walk (uji DM p = 0.476, tidak signifikan pada 5%).
-- **h = 5:** model terbaik RW + drift, RMSE 0.5% lebih kecil daripada random walk (uji DM p = 0.276, tidak signifikan pada 5%).
-- **h = 20:** model terbaik ARIMA, RMSE 2.3% lebih kecil daripada random walk (uji DM p = 0.215, tidak signifikan pada 5%).
-- **Interval h = 1:** interval score terbaik RW + GARCH(1,1)-t (cakupan 90.7% dari target 90%).
-- **Interval h = 5:** interval score terbaik RW + kuantil empiris (cakupan 92.4% dari target 90%).
-- **Interval h = 20:** interval score terbaik RW + kuantil empiris (cakupan 93.2% dari target 90%).
+- **h = 1:** ARIMA mencatat RMSE 0.3% lebih kecil daripada random walk (uji DM p = 0.476, tidak signifikan pada 5%).
+- **h = 5:** RW + drift mencatat RMSE 0.5% lebih kecil daripada random walk (uji DM p = 0.276, tidak signifikan pada 5%).
+- **h = 20:** ARIMA mencatat RMSE 2.3% lebih kecil daripada random walk (uji DM p = 0.215, tidak signifikan pada 5%).
+- **Interval h = 1:** RW + GARCH(1,1)-t memperoleh interval score terendah (cakupan 90.7%, target 90%).
+- **Interval h = 5:** RW + kuantil empiris memperoleh interval score terendah (cakupan 92.4%, target 90%).
+- **Interval h = 20:** RW + kuantil empiris memperoleh interval score terendah (cakupan 93.2%, target 90%).
 
 ![Kurs](figures/01_kurs_usd_idr.png)
 
@@ -57,7 +57,7 @@ RMSE relatif < 1 berarti lebih akurat daripada random walk. DM: statistik Diebol
 
 ## Interval ramalan 90%
 
-Cakupan ideal mendekati target. Interval score menghukum interval yang lebar dan yang meleset; makin kecil makin baik.
+Cakupan menunjukkan berapa persen kurs aktual yang masuk dalam rentang ramalan. Interval score meningkat jika rentang terlalu lebar atau kurs jatuh jauh di luarnya.
 
 | h | model | n | Cakupan (%) | Lebar rata-rata (Rp) | Interval score |
 |---|---|---|---|---|---|

@@ -157,7 +157,7 @@ def ringkasan(metrik: pd.DataFrame, met_int: pd.DataFrame, cakupan: float) -> li
         selisih = 100 * (1 - terbaik["RMSE relatif"])
         signifikan = terbaik["RMSE relatif"] < 1 and terbaik["p DM"] < 0.05
         if terbaik["RMSE relatif"] < 1:
-            teks = (f"**h = {h}:** model terbaik {terbaik['model']}, RMSE {selisih:.1f}% lebih kecil "
+            teks = (f"**h = {h}:** {terbaik['model']} mencatat RMSE {selisih:.1f}% lebih kecil "
                     f"daripada random walk (uji DM p = {terbaik['p DM']:.3f}"
                     f"{', signifikan pada 5%' if signifikan else ', tidak signifikan pada 5%'}).")
         else:
@@ -166,8 +166,8 @@ def ringkasan(metrik: pd.DataFrame, met_int: pd.DataFrame, cakupan: float) -> li
         kalimat.append(teks)
     for h, g in met_int.groupby("h"):
         b = g.loc[g["Interval score"].idxmin()]
-        kalimat.append(f"**Interval h = {h}:** interval score terbaik {b['model']} "
-                       f"(cakupan {b['Cakupan (%)']:.1f}% dari target {cakupan:.0%}).")
+        kalimat.append(f"**Interval h = {h}:** {b['model']} memperoleh interval score terendah "
+                       f"(cakupan {b['Cakupan (%)']:.1f}%, target {cakupan:.0%}).")
     return kalimat
 
 
@@ -227,8 +227,8 @@ def tulis_laporan(seri, titik, interval, metrik, met_int, folder: Path, konfigur
         "",
         f"## Interval ramalan {cakupan:.0%}",
         "",
-        "Cakupan ideal mendekati target. Interval score menghukum interval yang lebar dan "
-        "yang meleset; makin kecil makin baik.",
+        "Cakupan menunjukkan berapa persen kurs aktual yang masuk dalam rentang ramalan. "
+        "Interval score meningkat jika rentang terlalu lebar atau kurs jatuh jauh di luarnya.",
         "",
         tabel_md(met_int, fmt),
         "",
