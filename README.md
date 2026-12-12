@@ -24,6 +24,21 @@ Pada 750 tanggal uji, ARIMA menghasilkan RMSE sekitar Rp252 per dolar untuk rama
 
 ![RMSE relatif terhadap random walk](reports/figures/02_rmse_relatif.png)
 
+<!-- detail -->
+### Apakah RMSE terendah berarti lebih sering unggul?
+
+Model dengan drift mengungguli kurs terakhir 475 kali. ARIMA unggul 460 kali dan memiliki RMSE keseluruhan sedikit lebih rendah. Beberapa galat besar bisa mengubah urutan ini.
+
+![Kemenangan pada 20 hari kerja](insights/detail.svg)
+
+Satu kemenangan berarti galat absolut log kurs lebih kecil daripada random walk pada titik ramalan yang sama. Hasil seri tidak dihitung. Horizon bertumpang tindih sehingga 750 perbandingan ini tidak independen.
+
+[Data grafik](insights/detail.csv) · [Skrip Python](insights/detail.py) · [Buka visualisasi](https://kiel0712.github.io/kurs.html?lang=id#detail-study)
+
+Jalankan `python insights/detail.py` dari akar repositori untuk menghasilkan kembali tabel ini dari data yang disertakan.
+
+<!-- /detail -->
+
 ## Model
 
 | Model | Keterangan |
