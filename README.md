@@ -1,5 +1,19 @@
 # Peramalan kurs rupiah terhadap dolar AS
 
+## Apakah ARIMA mengungguli kurs terakhir?
+
+Pada horizon 20 hari kerja, ARIMA menurunkan RMSE log kurs sebesar 2,32% dari 750 titik ramalan. Intervalnya melintasi nol. Untuk sampel ini, kurs terakhir tetap layak menjadi acuan.
+
+![Ketidakpastian terhadap random walk](insights/figure.svg)
+
+[Studi interaktif](https://kiel0712.github.io/kurs.html?lang=id) · [Tabel hasil](insights/results.csv) · [Kode Python](insights/report.py)
+
+Saya melakukan 2.000 replikasi bootstrap blok melingkar atas pasangan galat agar ketergantungan ramalan yang tumpang tindih tetap terwakili. Grafik memakai blok 20 titik. CSV juga menguji 40 dan 60.
+
+Perbandingan relatif memakai log kurs. Laporan juga memuat RMSE dalam rupiah. Interval ini menggambarkan periode pengujian historis dan bergantung pada panjang blok.
+
+Jalankan `python insights/report.py` dari akar repositori untuk menghitung ulang tabel hasil. Paket tambahan yang dipakai adalah numpy dan pandas.
+
 ![tests](https://github.com/KieL0712/Forecasting-Kurs-Rupiah/actions/workflows/tests.yml/badge.svg)
 
 Untuk setiap tanggal uji saya membuat tiga ramalan kurs dolar dalam rupiah, masing-masing untuk 1, 5, dan 20 hari kerja ke depan. Empat model mendapat data yang sama. Pembandingnya memakai kurs terakhir untuk ketiga ramalan, mengikuti model *random walk*.
